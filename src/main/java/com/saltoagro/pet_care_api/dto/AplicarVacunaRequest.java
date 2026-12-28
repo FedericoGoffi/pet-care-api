@@ -17,6 +17,7 @@ public class AplicarVacunaRequest {
     private LocalDate fechaAplicacion;
 
     @NotBlank(message = "El nombre del veterinario es obligatorio")
+    @Size(max = 100, message = "El nombre del veterinario no puede superar 100 caracteres")
     private String veterinario;
 
     @Size(max = 255)

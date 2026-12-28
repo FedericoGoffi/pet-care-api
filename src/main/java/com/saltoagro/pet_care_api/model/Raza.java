@@ -18,8 +18,8 @@ public class Raza {
     @Column(nullable = false)
     private Especie especie;
 
-    @Enumerated(EnumType.STRING)
-    private Tamaño tamaño;
+   @Enumerated(EnumType.STRING)
+   private Tamanio tamanio;
 
     @Enumerated(EnumType.STRING)
     private NivelActividad nivelActividad;
@@ -32,10 +32,10 @@ public class Raza {
     public Raza() {
     }
 
-    public Raza(String nombre, Especie especie, Tamaño tamaño, NivelActividad nivelActividad) {
+    public Raza(String nombre, Especie especie, Tamanio tamanio, NivelActividad nivelActividad) {
         this.nombre = nombre;
         this.especie = especie;
-        this.tamaño = tamaño;
+        this.tamanio = tamanio;
         this.nivelActividad = nivelActividad;
     }
 
@@ -59,12 +59,12 @@ public class Raza {
         this.especie = especie;
     }
 
-    public Tamaño getTamano() {
-        return tamaño;
+    public Tamanio getTamanio() {
+        return tamanio;
     }
 
-    public void setTamano(Tamaño tamano) {
-        this.tamaño = tamano;
+    public void setTamanio(Tamanio tamanio) {
+        this.tamanio = tamanio;
     }
 
     public NivelActividad getNivelActividad() {

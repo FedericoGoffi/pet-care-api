@@ -7,6 +7,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
+
 import com.saltoagro.pet_care_api.dto.AplicarVacunaRequest;
 import com.saltoagro.pet_care_api.dto.VacunacionResponse;
 import com.saltoagro.pet_care_api.service.MascotaService;
@@ -32,7 +34,7 @@ public class VacunacionController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void aplicarVacuna(
             @PathVariable Long mascotaId,
-            @RequestBody AplicarVacunaRequest request,
+            @RequestBody @Valid AplicarVacunaRequest request,
             Authentication auth) {
 
         mascotaService.aplicarVacuna(mascotaId, request, auth.getName(), esPrivilegiado(auth));

@@ -51,7 +51,13 @@ El resto de valores tienen defaults seguros para desarrollo y no necesitan defin
 ### 4. Arrancar la API
 
 ```powershell
-.\mvnw spring-boot:run
+# Windows PowerShell
+.\mvnw spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
+
+```bash
+# Linux / Mac
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 La API queda disponible en `http://localhost:8080`.
@@ -63,7 +69,7 @@ La API queda disponible en `http://localhost:8080`.
 Al arrancar en modo desarrollo, se crean automáticamente tres usuarios:
 
 | Username | Contraseña          | Rol         |
-|----------|---------------------|-------------|
+| -------- | ------------------- | ----------- |
 | admin    | CambiaEstoEnProd!99 | ADMIN       |
 | vet      | CambiaEstoEnProd!88 | VETERINARIO |
 | user     | CambiaEstoEnProd!77 | USER        |
@@ -122,19 +128,19 @@ Para probar endpoints protegidos:
 
 ### Autenticación (público)
 
-| Método | Endpoint         | Descripción                        |
-|--------|------------------|------------------------------------|
-| POST   | /auth/login      | Login — devuelve JWT               |
-| POST   | /auth/registro   | Registro — crea usuario con rol USER |
+| Método | Endpoint       | Descripción                          |
+| ------ | -------------- | ------------------------------------ |
+| POST   | /auth/login    | Login — devuelve JWT                 |
+| POST   | /auth/registro | Registro — crea usuario con rol USER |
 
 ### Mascotas
 
-| Método | Endpoint          | Rol requerido         | Descripción                        |
-|--------|-------------------|-----------------------|------------------------------------|
-| POST   | /mascotas         | USER                  | Crear mascota                      |
-| GET    | /mascotas         | USER                  | Listar mis mascotas                |
-| GET    | /mascotas/{id}    | USER                  | Ver mascota por ID                 |
-| GET    | /mascotas/todas   | VETERINARIO, ADMIN    | Listar todas (paginado)            |
+| Método | Endpoint        | Rol requerido      | Descripción             |
+| ------ | --------------- | ------------------ | ----------------------- |
+| POST   | /mascotas       | USER               | Crear mascota           |
+| GET    | /mascotas       | USER               | Listar mis mascotas     |
+| GET    | /mascotas/{id}  | USER               | Ver mascota por ID      |
+| GET    | /mascotas/todas | VETERINARIO, ADMIN | Listar todas (paginado) |
 
 El endpoint `/mascotas/todas` acepta parámetros de paginación:
 
@@ -144,11 +150,11 @@ GET /mascotas/todas?pagina=0&tamanio=20
 
 ### Vacunaciones
 
-| Método | Endpoint                              | Rol requerido              | Descripción                  |
-|--------|---------------------------------------|----------------------------|------------------------------|
-| POST   | /vacunaciones/mascotas/{id}           | USER, VETERINARIO, ADMIN   | Aplicar vacuna               |
-| GET    | /vacunaciones/mascotas/{id}/vencidas  | USER, VETERINARIO, ADMIN   | Ver vacunas vencidas         |
-| GET    | /vacunaciones/mascotas/{id}/por-vencer| USER, VETERINARIO, ADMIN   | Ver vacunas por vencer       |
+| Método | Endpoint                               | Rol requerido            | Descripción            |
+| ------ | -------------------------------------- | ------------------------ | ---------------------- |
+| POST   | /vacunaciones/mascotas/{id}            | USER, VETERINARIO, ADMIN | Aplicar vacuna         |
+| GET    | /vacunaciones/mascotas/{id}/vencidas   | USER, VETERINARIO, ADMIN | Ver vacunas vencidas   |
+| GET    | /vacunaciones/mascotas/{id}/por-vencer | USER, VETERINARIO, ADMIN | Ver vacunas por vencer |
 
 El endpoint `/por-vencer` acepta el parámetro `dias` (default: 30):
 
@@ -158,17 +164,17 @@ GET /vacunaciones/mascotas/1/por-vencer?dias=60
 
 ### Administración
 
-| Método | Endpoint         | Rol requerido | Descripción       |
-|--------|------------------|---------------|-------------------|
-| GET    | /api/admin/panel | ADMIN         | Panel de admin    |
-| GET    | /actuator/health | ADMIN         | Estado de la app  |
+| Método | Endpoint         | Rol requerido | Descripción      |
+| ------ | ---------------- | ------------- | ---------------- |
+| GET    | /api/admin/panel | ADMIN         | Panel de admin   |
+| GET    | /actuator/health | ADMIN         | Estado de la app |
 
 ---
 
 ## Roles y permisos
 
 | Acción                          | USER | VETERINARIO | ADMIN |
-|---------------------------------|------|-------------|-------|
+| ------------------------------- | ---- | ----------- | ----- |
 | Registrarse / loguearse         | si   | si          | si    |
 | Crear mascota                   | si   | no          | no    |
 | Ver sus propias mascotas        | si   | no          | no    |
@@ -183,16 +189,16 @@ GET /vacunaciones/mascotas/1/por-vencer?dias=60
 
 ## Variables de entorno
 
-| Variable           | Descripción                        | Requerida en prod |
-|--------------------|------------------------------------|-------------------|
-| DB_URL             | URL de conexión a MySQL            | si                |
-| DB_USERNAME        | Usuario de MySQL                   | si                |
-| DB_PASSWORD        | Contraseña de MySQL                | si                |
-| JWT_SECRET         | Clave secreta para firmar JWT      | si                |
-| APP_CORS_ORIGIN    | URL del frontend permitida por CORS| si                |
-| APP_ADMIN_PASSWORD | Contraseña del admin inicial (dev) | no                |
-| APP_VET_PASSWORD   | Contraseña del vet inicial (dev)   | no                |
-| APP_USER_PASSWORD  | Contraseña del user inicial (dev)  | no                |
+| Variable           | Descripción                         | Requerida en prod |
+| ------------------ | ----------------------------------- | ----------------- |
+| DB_URL             | URL de conexión a MySQL             | si                |
+| DB_USERNAME        | Usuario de MySQL                    | si                |
+| DB_PASSWORD        | Contraseña de MySQL                 | si                |
+| JWT_SECRET         | Clave secreta para firmar JWT       | si                |
+| APP_CORS_ORIGIN    | URL del frontend permitida por CORS | si                |
+| APP_ADMIN_PASSWORD | Contraseña del admin inicial (dev)  | no                |
+| APP_VET_PASSWORD   | Contraseña del vet inicial (dev)    | no                |
+| APP_USER_PASSWORD  | Contraseña del user inicial (dev)   | no                |
 
 Para generar un JWT_SECRET seguro:
 

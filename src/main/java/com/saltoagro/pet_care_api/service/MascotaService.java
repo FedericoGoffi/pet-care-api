@@ -131,10 +131,10 @@ public class MascotaService {
                 resolverMascota(mascotaId, username, esPrivilegiado);
 
                 return vacunacionRepository
-                                .findByMascotaIdAndFechaVencimientoBefore(mascotaId, LocalDate.now())
-                                .stream()
-                                .map(this::toVacunacionResponse)
-                                .toList();
+                        .findVencidasSinRenovar(mascotaId, LocalDate.now())
+                        .stream()
+                        .map(this::toVacunacionResponse)
+                        .toList();
         }
 
         public List<VacunacionResponse> vacunasPorVencer(Long mascotaId, int dias,
